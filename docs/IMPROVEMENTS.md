@@ -42,8 +42,10 @@ These were fixed in this change:
   `modes/product-videos.md`; the files are singular.
 - Creative mode files referenced `references/MODEL_REGISTRY.md` from inside
   `modes/`.
-- `VISUAL_INTELLIGENCE.md` table-of-contents anchors did not match GitHub
-  heading slugs for two part titles.
+- The first audit pass treated two `VISUAL_INTELLIGENCE.md` TOC anchors as
+  broken because the slug helper collapsed consecutive spaces. GitHub keeps
+  those double hyphens, so the original TOC targets were restored and the
+  validator now matches GitHub slug rules.
 - Frontmatter used mixed versions (`7.0` vs none) and `/creative` had a thin
   description.
 - Placeholder image links used `(url)`, which look like broken links.

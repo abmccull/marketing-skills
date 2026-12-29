@@ -8,7 +8,7 @@ This reference document contains the visual psychology, anti-generic techniques,
 
 ## Table of Contents
 
-1. [Visual Psychology — What Makes People Stop](#part-1-visual-psychology-what-makes-people-stop)
+1. [Visual Psychology — What Makes People Stop](#part-1-visual-psychology--what-makes-people-stop)
 2. [Direct Response Visual Principles](#part-2-direct-response-visual-principles)
 3. [Anti-Generic AI Aesthetic Principles](#part-3-anti-generic-ai-aesthetic-principles)
 4. [Anti-AI-Slop Playbook](#part-4-anti-ai-slop-playbook)
@@ -16,7 +16,7 @@ This reference document contains the visual psychology, anti-generic techniques,
 6. [Leading Brand Visual Identities](#part-6-leading-brand-visual-identities)
 7. [Platform-Specific Visual Strategy](#part-7-platform-specific-visual-strategy)
 8. [Prompt Construction for Nano Banana Pro](#part-8-prompt-construction-for-nano-banana-pro)
-9. [Text Rendering & Typography in AI Images](#part-9-text-rendering-typography-in-ai-images)
+9. [Text Rendering & Typography in AI Images](#part-9-text-rendering--typography-in-ai-images)
 10. [Brand Consistency Across Multiple Generations](#part-10-brand-consistency-across-multiple-generations)
 11. [Prompt Templates](#part-11-prompt-templates)
 12. [Quality Checklist](#part-12-quality-checklist)

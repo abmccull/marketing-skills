@@ -127,10 +127,11 @@ class Reporter:
 
 
 def github_slug(heading: str) -> str:
+    # Match github-slugger: lowercase, drop punctuation in place, then turn
+    # each remaining space into a hyphen. Do not collapse consecutive spaces.
     text = heading.strip().lower()
     text = re.sub(r"[^\w\s-]", "", text, flags=re.UNICODE)
-    text = re.sub(r"\s+", "-", text)
-    return text
+    return text.replace(" ", "-")
 
 
 def parse_frontmatter(path: Path, reporter: Reporter) -> dict | None:
