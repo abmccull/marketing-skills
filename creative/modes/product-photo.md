@@ -3,7 +3,7 @@
 Generate professional product photography that sells. Not generic AI images — strategic visual assets that highlight product value, create desire, and convert viewers to buyers.
 
 **Loaded by:** `creative/SKILL.md` when user selects mode 1 (Product Photos).
-**Model selection:** Handled by `references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
+**Model selection:** Handled by `../references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
 **Brand consistency:** Reads from `./brand/creative-kit.md` before every generation.
 
 ---
@@ -29,13 +29,13 @@ Generate professional product photography that sells. Not generic AI images — 
 
 ## Model Selection
 
-**Do NOT hardcode model IDs.** Always refer to `references/MODEL_REGISTRY.md` for the current default image model and its verified API payload.
+**Do NOT hardcode model IDs.** Always refer to `../references/MODEL_REGISTRY.md` for the current default image model and its verified API payload.
 
 As of this writing, the default image model is **Nano Banana Pro** (`google/nano-banana-pro`), selected for best-in-class typography, photorealism, and style control at 15-40 second generation times.
 
 ### How to Call
 
-1. Open `references/MODEL_REGISTRY.md`
+1. Open `../references/MODEL_REGISTRY.md`
 2. Find the **Image Generation** section
 3. Copy the verified payload structure
 4. Insert your constructed prompt and desired aspect ratio
@@ -843,34 +843,34 @@ Step 5: Iterate or Approve
 ---
 
 ### Shot 1: Hero
-![Hero](url)
+![Hero](PREVIEW_URL)
 **Aspect Ratio:** 16:9
 **Prompt:** > [prompt used]
 **Status:** Pending review
 
 ### Shot 2: Detail
-![Detail](url)
+![Detail](PREVIEW_URL)
 **Aspect Ratio:** 1:1
 **Feature Highlighted:** [feature]
 **Prompt:** > [prompt used]
 **Status:** Pending review
 
 ### Shot 3: Lifestyle
-![Lifestyle](url)
+![Lifestyle](PREVIEW_URL)
 **Aspect Ratio:** 4:5
 **Setting:** [context]
 **Prompt:** > [prompt used]
 **Status:** Pending review
 
 ### Shot 4: Flat Lay
-![Flat Lay](url)
+![Flat Lay](PREVIEW_URL)
 **Aspect Ratio:** 1:1
 **Styled With:** [items]
 **Prompt:** > [prompt used]
 **Status:** Pending review
 
 ### Shot 5: Scale Reference
-![Scale](url)
+![Scale](PREVIEW_URL)
 **Aspect Ratio:** 1:1
 **Reference Object:** [object]
 **Prompt:** > [prompt used]
@@ -1068,7 +1068,7 @@ Use the formula:
 
 ### Step 4: Generate
 
-Refer to `references/MODEL_REGISTRY.md` for the current image generation payload. Construct the API call with your prompt and the verified payload structure.
+Refer to `../references/MODEL_REGISTRY.md` for the current image generation payload. Construct the API call with your prompt and the verified payload structure.
 
 ```
 Model: [see MODEL_REGISTRY.md → Image Generation → Default Model]
@@ -1516,4 +1516,4 @@ API: Include image_input parameter per MODEL_REGISTRY.md
 
 ---
 
-*This mode is part of the Vibe Marketing Skills v2 creative engine. It is loaded by `creative/SKILL.md` when the user selects mode 1 (Product Photos). All model configurations are maintained in `references/MODEL_REGISTRY.md` — never hardcode model IDs in this file.*
+*This mode is part of the Vibe Marketing Skills v2 creative engine. It is loaded by `creative/SKILL.md` when the user selects mode 1 (Product Photos). All model configurations are maintained in `../references/MODEL_REGISTRY.md` — never hardcode model IDs in this file.*

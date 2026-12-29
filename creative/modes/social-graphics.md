@@ -3,7 +3,7 @@
 Create platform-optimized graphics for social media. Not generic images that happen to be the right size — graphics engineered for each platform's specific algorithm, user behavior, and visual language.
 
 **Loaded by:** `creative/SKILL.md` when user selects Social Graphics mode.
-**Model selection:** Handled by `references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
+**Model selection:** Handled by `../references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
 **Brand consistency:** Reads from `./brand/creative-kit.md` before every generation.
 **File output:** Saves to `./campaigns/{campaign}/social/{platform}/` for organized delivery.
 
@@ -26,13 +26,13 @@ Generic "social media graphics" underperform because they ignore these differenc
 
 ## Model Selection
 
-**Do NOT hardcode model IDs.** Always refer to `references/MODEL_REGISTRY.md` for the current default image model and its verified API payload.
+**Do NOT hardcode model IDs.** Always refer to `../references/MODEL_REGISTRY.md` for the current default image model and its verified API payload.
 
 As of this writing, the default image model is **Nano Banana Pro** (`google/nano-banana-pro`), selected for best-in-class typography, photorealism, and style control at 15-40 second generation times.
 
 ### How to Call
 
-1. Open `references/MODEL_REGISTRY.md`
+1. Open `../references/MODEL_REGISTRY.md`
 2. Find the **Image Generation** section
 3. Copy the verified payload structure
 4. Insert your constructed prompt and desired aspect ratio
@@ -977,10 +977,10 @@ Use templates above, customize for specific need. If using a saved template, pre
 
 ### Step 5: Generate
 
-Refer to `references/MODEL_REGISTRY.md` for the verified API payload. Insert your prompt and aspect ratio.
+Refer to `../references/MODEL_REGISTRY.md` for the verified API payload. Insert your prompt and aspect ratio.
 
 ```
-1. Open references/MODEL_REGISTRY.md
+1. Open ../references/MODEL_REGISTRY.md
 2. Copy the Image Generation verified payload
 3. Insert prompt and aspect_ratio
 4. Execute via Replicate API

@@ -10,6 +10,8 @@ description: >
   analyze my website. Outputs a voice profile saved to ./brand/voice-profile.md
   that all content skills reference. Dependencies: none (foundation skill).
   Reads: positioning.md, audience.md. Writes: voice-profile.md.
+version: "2.0"
+status: stable
 ---
 
 # /brand-voice — Brand Voice Engine

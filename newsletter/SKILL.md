@@ -1,6 +1,7 @@
 ---
 name: newsletter
-version: 7.0
+version: "2.0"
+status: stable
 description: >
   Create best-in-class newsletters that people actually want to read. Use when
   someone needs to write a newsletter edition, develop a newsletter format, or

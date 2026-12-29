@@ -1,6 +1,8 @@
 ---
 name: positioning-angles
 description: "Find the angle that makes something sell. Use when launching a product, creating a lead magnet, writing a landing page, crafting an offer, or when marketing isn't converting. Searches competitor messaging to map the saturated landscape, loads brand memory for context-aware positioning, then generates 3-5 distinct angles with a starred recommendation. Writes chosen angle to ./brand/positioning.md and optionally seeds a 12-ad testing matrix. Triggers on: find angles for X, how should I position X, what's the hook, why isn't this selling, make this stand out, differentiate this, or when copy/landing page work needs a strong angle first."
+version: "2.0"
+status: stable
 ---
 
 # Positioning & Angles

@@ -1,6 +1,7 @@
 ---
 name: content-atomizer
-version: 7.0
+version: "2.0"
+status: stable
 description: >
   Transform one piece of content into platform-optimized assets across LinkedIn,
   Twitter/X, Instagram, TikTok, YouTube, Threads, Bluesky, and Reddit. Use when

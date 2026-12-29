@@ -6,6 +6,8 @@ description: >
   Triggers: /start-here, first run, "what should I do next", any vague
   marketing request. Outputs: project scan, brand foundation report, skill
   routing, campaign planning. Dependencies: none (this is the root).
+version: "2.0"
+status: stable
 ---
 
 # /start-here — Marketing Intelligence Orchestrator
@@ -50,13 +52,18 @@ the router. You must know what each skill does to route correctly.
   /creative                AI image, video, ads, graphics  v2.0
 
   ──────────────────────────────────────────────────────────
-  COMING IN v2.1
+  DRAFT SKILLS (review before production use)
 
-  /paid-ads                Platform-specific ad copy       v2.1
-  /audience-research       Deep buyer profile mining       v2.1
-  /competitive-intel       Web-search competitor teardowns v2.1
-  /landing-page            Full page architecture + copy   v2.1
-  /cro                     Conversion optimization audits  v2.1
+  /audience-research       Deep buyer profile mining       draft
+  /landing-page            Full page architecture + copy   draft
+  /local-presence          Local + directory presence      draft
+
+  ──────────────────────────────────────────────────────────
+  STILL PLANNED
+
+  /paid-ads                Platform-specific ad copy       planned
+  /competitive-intel       Web-search competitor teardowns planned
+  /cro                     Conversion optimization audits  planned
 ```
 
 ---

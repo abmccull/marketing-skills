@@ -165,7 +165,7 @@ echo ""
 # ---------------------------------------------------------------------------
 echo -e "${BOLD}  Step 4: Run doctor${RESET}"
 
-DOCTOR_SCRIPT="$TVM_INSTALL_HOME/skills/vibe-marketing/_system/scripts/doctor.sh"
+DOCTOR_SCRIPT="$TVM_INSTALL_HOME/skills/_system/scripts/doctor.sh"
 if [[ ! -f "$DOCTOR_SCRIPT" ]]; then
   # Fall back to source copy
   DOCTOR_SCRIPT="$EXTRACTED_ROOT/_system/scripts/doctor.sh"
@@ -189,7 +189,7 @@ echo ""
 # ---------------------------------------------------------------------------
 echo -e "${BOLD}  Step 5: Verify file manifest${RESET}"
 
-INSTALL_DIR="$TVM_INSTALL_HOME/skills/vibe-marketing"
+INSTALL_DIR="$TVM_INSTALL_HOME/skills"
 
 # Define expected files
 EXPECTED_FILES=(
@@ -197,6 +197,11 @@ EXPECTED_FILES=(
   "_system/output-format.md"
   "_system/schemas/voice-profile.schema.json"
   "_system/schemas/campaign-brief.schema.json"
+  "_system/schemas/keyword-plan.schema.json"
+  "_system/schemas/email-sequence-summary.schema.json"
+  "_system/schemas/ad-matrix.schema.json"
+  "_system/schemas/content-brief.schema.json"
+  "_system/scripts/validate_skills.py"
   "start-here/SKILL.md"
   "brand-voice/SKILL.md"
   "positioning-angles/SKILL.md"
@@ -221,6 +226,9 @@ EXPECTED_FILES=(
   "newsletter/references/newsletter-examples.md"
   "content-atomizer/SKILL.md"
   "content-atomizer/references/platform-playbook.md"
+  "audience-research/SKILL.md"
+  "landing-page/SKILL.md"
+  "local-presence/SKILL.md"
   "creative/SKILL.md"
   "creative/references/MODEL_REGISTRY.md"
   "creative/references/VISUAL_INTELLIGENCE.md"

@@ -113,6 +113,10 @@ echo ""
 echo -e "${BOLD}  Schemas${RESET}"
 check_file "$SYSTEM_DIR/schemas/voice-profile.schema.json"     "Voice profile schema"
 check_file "$SYSTEM_DIR/schemas/campaign-brief.schema.json"    "Campaign brief schema"
+check_file "$SYSTEM_DIR/schemas/keyword-plan.schema.json"      "Keyword plan schema"
+check_file "$SYSTEM_DIR/schemas/email-sequence-summary.schema.json" "Email sequence schema"
+check_file "$SYSTEM_DIR/schemas/ad-matrix.schema.json"         "Ad matrix schema"
+check_file "$SYSTEM_DIR/schemas/content-brief.schema.json"     "Content brief schema"
 
 # --- Scripts ---
 echo ""
@@ -121,6 +125,7 @@ check_file "$SYSTEM_DIR/scripts/install.sh"            "Installer"
 check_file "$SYSTEM_DIR/scripts/doctor.sh"             "Doctor (this script)"
 check_file "$SYSTEM_DIR/scripts/e2e-fresh-install.sh"  "E2E test"
 check_file "$SYSTEM_DIR/scripts/package.sh"            "Packager"
+check_file "$SYSTEM_DIR/scripts/validate_skills.py"    "Skill structure validator"
 
 # ---------------------------------------------------------------------------
 # Check 2: Core skills (SKILL.md in each)
@@ -138,6 +143,9 @@ CORE_SKILLS=(
   "lead-magnet"
   "newsletter"
   "content-atomizer"
+  "audience-research"
+  "landing-page"
+  "local-presence"
 )
 
 for skill in "${CORE_SKILLS[@]}"; do

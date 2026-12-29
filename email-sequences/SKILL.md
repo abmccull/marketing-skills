@@ -1,6 +1,7 @@
 ---
 name: email-sequences
-version: 7.0
+version: "2.0"
+status: stable
 description: >
   Build email sequences that convert subscribers into customers. Use when you
   have a lead magnet and need a welcome sequence, nurture sequence, or sales

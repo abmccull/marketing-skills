@@ -3,7 +3,7 @@
 Transform static product images into cinematic video content. This mode handles product reveals, animated hero shots, 360 showcases, and e-commerce video — all the video types that make products feel premium and desirable.
 
 **Loaded by:** `creative/SKILL.md` when user selects mode 2 (Product Video).
-**Model selection:** Handled by `references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
+**Model selection:** Handled by `../references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
 **Brand consistency:** Reads from `./brand/creative-kit.md` before every generation.
 **File output:** All deliverables saved to `./campaigns/{product}/video/`
 
@@ -33,7 +33,7 @@ Transform static product images into cinematic video content. This mode handles 
 
 ## Model Selection
 
-**Do NOT hardcode model IDs.** Always refer to `references/MODEL_REGISTRY.md` for the current default video model and its verified API payload.
+**Do NOT hardcode model IDs.** Always refer to `../references/MODEL_REGISTRY.md` for the current default video model and its verified API payload.
 
 As of this writing, the three video models available are:
 
@@ -45,7 +45,7 @@ As of this writing, the three video models available are:
 
 ### How to Call
 
-1. Open `references/MODEL_REGISTRY.md`
+1. Open `../references/MODEL_REGISTRY.md`
 2. Find the **Video Generation** section
 3. Copy the verified payload structure for the desired model
 4. Insert your constructed motion prompt, source image, and aspect ratio
@@ -1653,4 +1653,4 @@ Extras: openai_api_key (optional)
 
 ---
 
-*This mode is part of the Vibe Marketing Skills v2 creative engine. Model configurations are maintained in `references/MODEL_REGISTRY.md`. When model schemas change upstream, MODEL_REGISTRY.md is updated first, then this mode file is updated to match.*
+*This mode is part of the Vibe Marketing Skills v2 creative engine. Model configurations are maintained in `../references/MODEL_REGISTRY.md`. When model schemas change upstream, MODEL_REGISTRY.md is updated first, then this mode file is updated to match.*

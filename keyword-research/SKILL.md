@@ -12,6 +12,8 @@ description: >
   and individual content briefs to ./campaigns/content-plan/. Dependencies: none
   (but enhanced by brand context). Reads: positioning.md, audience.md,
   competitors.md. Writes: keyword-plan.md.
+version: "2.0"
+status: stable
 ---
 
 # /keyword-research -- Data-Backed Keyword Strategy
