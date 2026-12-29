@@ -3,7 +3,7 @@
 Generate performance-optimized paid advertising creative across Meta, Google, LinkedIn, and TikTok. Not generic images resized for ad placements — creative engineered for each platform's ad system, policy requirements, and conversion psychology.
 
 **Loaded by:** `creative/SKILL.md` when user selects Ad Creative mode (option 5).
-**Model selection:** Handled by `references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
+**Model selection:** Handled by `../references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
 **Brand consistency:** Reads from `./brand/creative-kit.md` before every generation.
 **File output:** Saves to `./campaigns/{campaign}/ads/{platform}/` for organized delivery.
 
@@ -35,7 +35,7 @@ Generate performance-optimized paid advertising creative across Meta, Google, Li
 
 ## Model Selection
 
-**Do NOT hardcode model IDs.** Always refer to `references/MODEL_REGISTRY.md` for the current default image model and its verified API payload.
+**Do NOT hardcode model IDs.** Always refer to `../references/MODEL_REGISTRY.md` for the current default image model and its verified API payload.
 
 As of this writing, the models used in this mode are:
 
@@ -54,7 +54,7 @@ As of this writing, the models used in this mode are:
 
 ### How to Call
 
-1. Open `references/MODEL_REGISTRY.md`
+1. Open `../references/MODEL_REGISTRY.md`
 2. Find the **Image Generation** section (for static ads) or **Video Generation** section (for video ads)
 3. Copy the verified payload structure
 4. Insert your constructed prompt and desired aspect ratio

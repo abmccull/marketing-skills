@@ -1,7 +1,7 @@
 # Vibe Marketing Skills v2.0 — Architecture Deep Dive
 
 **Version:** v2.0 | **Date:** February 2026 | **Platform:** Claude Code
-**Total System:** 11 skills, 134 files, 15,310 lines of SKILL.md, 417KB distributable
+**Total System:** 11 stable skills, 3 draft skills, shared brand memory, and structure validation. File counts in older packaging notes were stale; use the catalog in README.md and `validate_skills.py` as the source of truth.
 
 ---
 
@@ -38,8 +38,10 @@ Foundation builds identity. Strategy plans what to create. Execution creates it.
 ### 2.2 File Structure
 
 ```
-skills-v2/
-├── README.md                          # Customer-facing docs
+marketing-skills/
+├── README.md                          # Catalog: purpose and usage for every skill
+├── ARCHITECTURE.md                    # System design notes
+├── docs/IMPROVEMENTS.md               # Gaps and new skill ideas
 ├── _system/
 │   ├── brand-memory.md                # Shared state protocol (19KB)
 │   ├── output-format.md               # Visual design system (33KB)
@@ -428,7 +430,7 @@ The output format system uses Unicode box-drawing characters instead of markdown
 
 3. **No versioned migration.** If brand file formats change between v2.0 and v2.1, there's no automated migration path. Skills detect legacy formats and offer upgrades, but it's manual.
 
-4. **Two v2.1 skills are placeholders.** `/audience-research` and `/competitive-intel` are referenced in the Context Matrix but don't ship in v2.0. Their brand files (audience.md, competitors.md) can be manually created.
+4. **Some referenced skills are still missing or draft.** `/audience-research`, `/landing-page`, and `/local-presence` now exist as drafts. `/competitive-intel`, `/paid-ads`, and `/cro` are still unbuilt. `competitors.md` can be created manually until `/competitive-intel` ships.
 
 5. **Creative engine requires external API.** The Replicate dependency is the only external service requirement. Prompt-only fallback exists but produces prompts, not images/video.
 
@@ -436,4 +438,4 @@ The output format system uses Unicode box-drawing characters instead of markdown
 
 ---
 
-*This document provides a complete architectural reference for third-party analysis of the Vibe Marketing Skills v2.0 system. The source code is at `/Users/jmdickerson2/Code/the-vibe-marketer/skills-v2/`.*
+*This document is an architectural reference for the marketing skills library. See README.md for the current catalog and docs/IMPROVEMENTS.md for known gaps.*

@@ -1,284 +1,442 @@
-# Vibe Marketing Skills v2.0
+# Marketing Skills Library
 
-Your marketing team in a terminal. 11 skills that build on each other,
-remember your brand, and get sharper every time you use them.
+Agent skills for brand, copy, SEO, email, creative, and distribution.
+Each skill is a `SKILL.md` playbook an agent can follow in Claude Code or a
+compatible skills runtime.
 
-Built for Claude Code. Designed for founders, solo marketers, and small
-teams who need senior-level marketing output without the senior-level
-headcount.
+This README is the catalog: every skill, what it is for, and how to use it.
+
+Start with [`/start-here`](start-here/SKILL.md) if you want the system to scan
+the project and route you. Invoke any other skill directly when you already
+know the job.
 
 ---
 
-## Quick Start
+## Quick start
 
 ```
 /start-here
 ```
 
-That is the only command you need to remember. The orchestrator scans your
-project, asks two questions, builds your brand foundation, and routes you
-to the right skill for whatever you are working on.
+That command scans `./brand/` and `./campaigns/`, asks at most two questions,
+and routes to the right skill.
 
----
+To run a skill yourself, open its `SKILL.md` or invoke `/skill-name`.
 
-## What Is in the Package
-
-### Foundation Skills
-
-| Skill | What it does |
-|-------|-------------|
-| `/start-here` | Scans your project, builds your brand foundation, routes you to the right skill |
-| `/brand-voice` | Extracts or builds a voice profile so every piece of content sounds like you |
-| `/positioning-angles` | Finds the market angle that makes your offer stand out and sell |
-
-### Strategy Skills
-
-| Skill | What it does |
-|-------|-------------|
-| `/keyword-research` | Maps your content territory with data-backed keyword clusters and priorities |
-| `/lead-magnet` | Generates lead magnet concepts and builds the actual content (checklists, guides, templates) |
-
-### Execution Skills
-
-| Skill | What it does |
-|-------|-------------|
-| `/direct-response-copy` | Writes landing pages, sales copy, headlines, and CTAs that convert |
-| `/seo-content` | Produces long-form articles optimized for search that read like a human wrote them |
-| `/email-sequences` | Builds welcome, nurture, launch, and re-engagement email sequences |
-| `/newsletter` | Creates newsletter editions and format templates modeled on top creators |
-| `/creative` | AI-powered image, video, and graphic generation across five production modes |
-
-### Distribution Skills
-
-| Skill | What it does |
-|-------|-------------|
-| `/content-atomizer` | Repurposes one piece of content into platform-optimized posts across 8 platforms |
-
-### Creative Engine Modes
-
-The `/creative` skill includes five specialized production modes:
-
-| Mode | What it produces |
-|------|-----------------|
-| Product Photo | Studio-quality product photography with controlled lighting and composition |
-| Product Video | Short-form product videos, demos, and motion content |
-| Social Graphics | Platform-sized graphics for feeds, stories, covers, and carousels |
-| Talking Head | Presenter-style video with lip sync from text or audio |
-| Ad Creative | Performance ad variants with hook-format testing matrices |
-
----
-
-## System Requirements
-
-**Required:**
-- Claude Code (Claude's official CLI)
-
-**Optional (unlocks creative engine):**
-- Replicate API key (`REPLICATE_API_TOKEN` in your `.env` file)
-  Enables AI image generation, video production, and all `/creative` modes.
-
-**Optional (enhances specific skills):**
-- Email ESP API key (Mailchimp, ConvertKit, or HubSpot) for direct email deployment
-- Buffer or Hootsuite API key for social post scheduling
-- GA4 or PostHog for performance tracking
-
-Skills detect your connected tools automatically and adapt. No tool is
-required to start -- every skill produces portable output files you can
-use anywhere.
-
----
-
-## File Structure
+Validate the library:
 
 ```
-skills-v2/
-├── README.md                          <- You are here
-├── _system/                           <- Shared infrastructure
-│   ├── brand-memory.md                <- How skills read/write brand context
-│   ├── output-format.md               <- Visual design system for all output
-│   ├── schemas/                       <- JSON Schema contracts for structured data
-│   │   ├── voice-profile.schema.json
-│   │   ├── campaign-brief.schema.json
-│   │   ├── keyword-plan.schema.json
-│   │   ├── email-sequence-summary.schema.json
-│   │   ├── ad-matrix.schema.json
-│   │   └── content-brief.schema.json
-│   └── scripts/                       <- Install, QA, and packaging scripts
-│       ├── install.sh
-│       ├── doctor.sh
-│       ├── e2e-fresh-install.sh
-│       └── package.sh
-├── start-here/
-│   └── SKILL.md                       <- Orchestrator and router
-├── brand-voice/
-│   └── SKILL.md                       <- Voice extraction and building
-├── positioning-angles/
-│   ├── SKILL.md                       <- Market angle discovery
-│   └── references/                    <- Positioning frameworks (Dunford, Hormozi, Schwartz)
-├── keyword-research/
-│   └── SKILL.md                       <- Keyword strategy and clustering
-├── seo-content/
-│   ├── SKILL.md                       <- SEO article production
-│   └── references/                    <- E-E-A-T guidelines and examples
-├── direct-response-copy/
-│   └── SKILL.md                       <- High-conversion copywriting
-├── email-sequences/
-│   └── SKILL.md                       <- Email automation sequences
-├── lead-magnet/
-│   ├── SKILL.md                       <- Lead magnet concept and build
-│   └── references/                    <- Format examples by business type
-├── newsletter/
-│   ├── SKILL.md                       <- Newsletter edition creation
-│   └── references/                    <- Top newsletter breakdowns
-├── content-atomizer/
-│   ├── SKILL.md                       <- Cross-platform repurposing
-│   └── references/                    <- Platform playbook
-└── creative/
-    ├── SKILL.md                       <- Creative engine router
-    ├── modes/                         <- Five production modes
-    │   ├── product-photo.md
-    │   ├── product-video.md
-    │   ├── social-graphics.md
-    │   ├── talking-head.md
-    │   └── ad-creative.md
-    └── references/                    <- Model registry and visual intelligence
-        ├── MODEL_REGISTRY.md
-        └── VISUAL_INTELLIGENCE.md
+pip install pyyaml
+python3 _system/scripts/validate_skills.py
+bash _system/scripts/e2e-fresh-install.sh
+```
+
+Install into a Claude skills directory:
+
+```
+bash _system/scripts/install.sh
 ```
 
 ---
 
-## How the Skills Work
+## Catalog
 
-### Brand Memory
+### Foundation
 
-Every skill reads from and writes to a shared `./brand/` directory at your
-project root. This is how the system remembers who you are across sessions.
+#### [`/start-here`](start-here/SKILL.md)
 
-The first time you run `/start-here`, it creates your brand foundation:
-- `voice-profile.md` -- How your brand sounds
-- `positioning.md` -- Your market angle and differentiators
-- `stack.md` -- Your connected tools and integrations
-- `assets.md` -- Registry of everything the system has produced
-- `learnings.md` -- Performance data that makes future output sharper
+**Purpose:** Orchestrator. Scans project state, builds the brand foundation,
+and routes to the right skill or multi-skill workflow.
 
-Skills only read the brand files they need. A keyword researcher does not
-need your voice profile. A copywriter does not need your keyword plan.
-This selective context keeps output focused and specific.
+**Use when:** First run, "what should I do next", or any vague marketing request.
 
-### Skill Chaining
+**Usage:**
+```
+/start-here
+/start-here help me set up
+/start-here build me a lead magnet funnel
+```
 
-Skills are organized into layers: Foundation, Strategy, Execution, and
-Distribution. Each layer builds on the one before it.
+**Reads:** all brand files, `.env`, `./campaigns/`
+**Writes:** `./brand/stack.md` and routing into other skills
+**Status:** stable
+
+#### [`/brand-voice`](brand-voice/SKILL.md)
+
+**Purpose:** Extract or build a voice profile so later content sounds like the
+brand, not a generic model.
+
+**Use when:** Starting a project, copy sounds generic, or output must match a
+specific person or brand.
+
+**Usage:**
+```
+/brand-voice
+/brand-voice extract from these pages: [URLs or samples]
+/brand-voice build a voice for [business]
+```
+
+**Reads:** `positioning.md`, `audience.md`
+**Writes:** `./brand/voice-profile.md`
+**Status:** stable
+
+#### [`/positioning-angles`](positioning-angles/SKILL.md)
+
+**Purpose:** Find the market angle that makes an offer distinct, then save the
+chosen angle for later copy and campaigns.
+
+**Use when:** Launching, writing a landing page, crafting an offer, or when
+marketing is not converting.
+
+**Usage:**
+```
+/positioning-angles
+/positioning-angles find angles for [offer]
+/positioning-angles why isn't this selling?
+```
+
+**Reads:** `audience.md`, `competitors.md`, `voice-profile.md`
+**Writes:** `./brand/positioning.md`
+**References:** [`positioning-angles/references/`](positioning-angles/references/angle-frameworks.md)
+**Status:** stable
+
+#### [`/audience-research`](audience-research/SKILL.md)
+
+**Purpose:** Build a sourced buyer profile from customer language, jobs,
+objections, and watering holes.
+
+**Use when:** `audience.md` is missing, targeting is fuzzy, or copy could
+belong to any brand.
+
+**Usage:**
+```
+/audience-research
+/audience-research homeowners booking an in-home consult
+/audience-research SaaS trial users vs economic buyers
+```
+
+**Reads:** `positioning.md`, `voice-profile.md`, `competitors.md`
+**Writes:** `./brand/audience.md`
+**Status:** draft — review before production use
+
+---
+
+### Strategy
+
+#### [`/keyword-research`](keyword-research/SKILL.md)
+
+**Purpose:** Map content territory with keyword clusters, intent, and a
+prioritized plan.
+
+**Use when:** Planning SEO, asking what to write about, or looking for content
+gaps.
+
+**Usage:**
+```
+/keyword-research
+/keyword-research content strategy for [topic]
+/keyword-research what should I write about
+```
+
+**Reads:** `positioning.md`, `audience.md`, `competitors.md`
+**Writes:** `./brand/keyword-plan.md`, `./campaigns/content-plan/`
+**Status:** stable
+
+#### [`/lead-magnet`](lead-magnet/SKILL.md)
+
+**Purpose:** Generate lead magnet concepts and build the actual asset
+(checklist, guide, template, quiz, swipe file).
+
+**Use when:** Growing a list, planning top-of-funnel, or asking what to give
+away.
+
+**Usage:**
+```
+/lead-magnet
+/lead-magnet ideas for [offer]
+/lead-magnet build a checklist for [audience]
+```
+
+**Reads:** `voice-profile.md`, `positioning.md`, `audience.md`
+**Writes:** `./campaigns/{magnet-name}/`
+**References:** [`lead-magnet/references/`](lead-magnet/references/format-examples.md)
+**Status:** stable
+
+#### [`/local-presence`](local-presence/SKILL.md)
+
+**Purpose:** Draft local discovery assets (Google Business Profile, NAP,
+service-area pages, review-request copy) and SaaS directory listings.
+
+**Use when:** A local business is hard to find, or a SaaS product is missing
+from evaluation directories.
+
+**Usage:**
+```
+/local-presence
+/local-presence draft Google Business Profile copy
+/local-presence SaaS G2 listing draft
+```
+
+**Reads:** `voice-profile.md`, `positioning.md`, `audience.md`
+**Writes:** `./campaigns/local-presence/`
+**Status:** draft — review before production use. Never sends messages or
+publishes listings.
+
+---
+
+### Execution
+
+#### [`/direct-response-copy`](direct-response-copy/SKILL.md)
+
+**Purpose:** Write conversion copy: headlines, landing-page sections, emails,
+ads, and CTAs, with variants and a scoring rubric.
+
+**Use when:** Copy needs to sell, a draft feels flat, or you need headline
+options.
+
+**Usage:**
+```
+/direct-response-copy
+/direct-response-copy write a landing page for [offer]
+/direct-response-copy score this copy
+```
+
+**Reads:** `voice-profile.md`, `positioning.md`, `audience.md`, `creative-kit.md`
+**Writes:** `./campaigns/{name}/`
+**References:** [`direct-response-copy/references/COPYWRITING_PLAYBOOK.md`](direct-response-copy/references/COPYWRITING_PLAYBOOK.md)
+**Status:** stable
+
+#### [`/landing-page`](landing-page/SKILL.md)
+
+**Purpose:** Design page architecture and a first complete draft: section
+order, proof placement, CTA path, and copy.
+
+**Use when:** A campaign needs a conversion page, not just a block of copy.
+
+**Usage:**
+```
+/landing-page
+/landing-page book-a-consult page for [service]
+/landing-page SaaS trial signup page
+```
+
+**Reads:** `voice-profile.md`, `positioning.md`, `audience.md`, `creative-kit.md`
+**Writes:** `./campaigns/{name}/landing-page.md`
+**Status:** draft — review before production use. Does not publish pages.
+
+#### [`/seo-content`](seo-content/SKILL.md)
+
+**Purpose:** Produce long-form content that can rank and still reads like a
+person wrote it. Includes SERP analysis, PAA coverage, and schema drafts.
+
+**Use when:** Turning a keyword or brief into an article, or refreshing an
+existing piece.
+
+**Usage:**
+```
+/seo-content
+/seo-content write an article for [keyword]
+/seo-content refresh [URL or file]
+```
+
+**Reads:** `voice-profile.md`, `keyword-plan.md`, `audience.md`
+**Writes:** `./campaigns/content/{keyword-slug}.md`
+**References:** [`seo-content/references/eeat-examples.md`](seo-content/references/eeat-examples.md)
+**Status:** stable
+
+#### [`/email-sequences`](email-sequences/SKILL.md)
+
+**Purpose:** Build welcome, nurture, launch, conversion, re-engagement, and
+post-purchase sequences with subject-line variants and timing.
+
+**Use when:** A lead magnet, trial, or purchase needs a follow-up sequence.
+
+**Usage:**
+```
+/email-sequences
+/email-sequences welcome sequence for [lead magnet]
+/email-sequences quote follow-up for [service]
+```
+
+**Reads:** `voice-profile.md`, `positioning.md`, `audience.md`, `creative-kit.md`
+**Writes:** `./campaigns/{sequence-name}/emails/`
+**Status:** stable. Drafts emails; does not send them.
+
+#### [`/newsletter`](newsletter/SKILL.md)
+
+**Purpose:** Create newsletter editions and format templates.
+
+**Use when:** Writing an edition, designing a format, or improving a
+newsletter.
+
+**Usage:**
+```
+/newsletter
+/newsletter edition about [topic]
+/newsletter design a weekly format
+```
+
+**Reads:** `voice-profile.md`, `audience.md`, `learnings.md`
+**Writes:** `./campaigns/newsletters/{date}-{topic}.md`
+**References:** [`newsletter/references/newsletter-examples.md`](newsletter/references/newsletter-examples.md)
+**Status:** stable
+
+#### [`/creative`](creative/SKILL.md)
+
+**Purpose:** Route visual production across five modes: product photo, product
+video, social graphics, talking head, and ad creative. Falls back to prompts
+when no Replicate token is set.
+
+**Use when:** You need images, video, graphics, or ad variants.
+
+**Usage:**
+```
+/creative
+/creative product photos for [product]
+/creative ad creative for [campaign]
+```
+
+**Reads:** `voice-profile.md`, `positioning.md`, `creative-kit.md`, `stack.md`
+**Writes:** `./brand/creative-kit.md`, campaign creative files
+**Modes:**
+- [`modes/product-photo.md`](creative/modes/product-photo.md)
+- [`modes/product-video.md`](creative/modes/product-video.md)
+- [`modes/social-graphics.md`](creative/modes/social-graphics.md)
+- [`modes/talking-head.md`](creative/modes/talking-head.md)
+- [`modes/ad-creative.md`](creative/modes/ad-creative.md)
+**References:** [`MODEL_REGISTRY.md`](creative/references/MODEL_REGISTRY.md), [`VISUAL_INTELLIGENCE.md`](creative/references/VISUAL_INTELLIGENCE.md)
+**Status:** stable
+
+---
+
+### Distribution
+
+#### [`/content-atomizer`](content-atomizer/SKILL.md)
+
+**Purpose:** Turn one source piece into platform-specific posts for LinkedIn,
+X, Instagram, TikTok, YouTube, Threads, Bluesky, and Reddit.
+
+**Use when:** A blog post, newsletter, podcast, or video should be
+distributed.
+
+**Usage:**
+```
+/content-atomizer
+/content-atomizer repurpose [file or URL]
+/content-atomizer LinkedIn post from this
+```
+
+**Reads:** `voice-profile.md`, `creative-kit.md`, `learnings.md`, `stack.md`
+**Writes:** per-platform campaign files
+**References:** [`content-atomizer/references/platform-playbook.md`](content-atomizer/references/platform-playbook.md)
+**Status:** stable. Drafts posts; does not publish or schedule unless the user
+explicitly asks and a connected tool is confirmed.
+
+---
+
+## How the skills chain
 
 ```
-Foundation    /brand-voice + /positioning-angles
+Foundation    /brand-voice  /positioning-angles  /audience-research (draft)
      |
-Strategy      /keyword-research, /lead-magnet, /creative (setup)
+Strategy      /keyword-research  /lead-magnet  /local-presence (draft)
      |
-Execution     /direct-response-copy, /seo-content, /email-sequences,
-              /newsletter, /creative
+Execution     /direct-response-copy  /landing-page (draft)  /seo-content
+              /email-sequences  /newsletter  /creative
      |
-Distribution  /content-atomizer, /creative (ad mode)
+Distribution  /content-atomizer  /creative (ad mode)
 ```
 
-The orchestrator (`/start-here`) handles routing and can chain skills into
-complete workflows. Ask for "a lead magnet funnel" and it will run
-`/lead-magnet`, `/direct-response-copy`, `/email-sequences`, and
-`/content-atomizer` in sequence, passing context between each step.
+Typical chains:
 
-### Output Formatting
+- Lead magnet funnel: `/lead-magnet` → `/landing-page` or `/direct-response-copy` → `/email-sequences` → `/content-atomizer`
+- Local consult funnel: `/audience-research` → `/local-presence` → `/landing-page` → `/email-sequences`
+- SaaS trial funnel: `/audience-research` → `/positioning-angles` → `/landing-page` → `/email-sequences`
+- Content system: `/keyword-research` → `/seo-content` → `/content-atomizer` → `/newsletter`
 
-Every skill uses a consistent visual design system built for terminal
-readability. Output follows a four-section structure:
+---
 
-1. **Header** -- What was produced and when
-2. **Content** -- The actual deliverable
-3. **Files Saved** -- Exactly what was written to disk and where
-4. **What's Next** -- Concrete next steps with skill references and time estimates
+## Shared system files
 
-No markdown rendering, no HTML, no color codes. The visual system uses
-Unicode box-drawing characters and a small set of status indicators
-(`checkmark` for complete, `x` for missing, `star` for recommended).
+| File | Role |
+|------|------|
+| [`_system/brand-memory.md`](_system/brand-memory.md) | How skills read and write `./brand/` |
+| [`_system/output-format.md`](_system/output-format.md) | Terminal output structure |
+| [`_system/schemas/`](_system/schemas/voice-profile.schema.json) | JSON Schema contracts |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | System design notes |
+| [`docs/IMPROVEMENTS.md`](docs/IMPROVEMENTS.md) | Gaps and new skill ideas |
+
+Brand memory lives in the **user's project**, not in this repo:
+
+- `./brand/voice-profile.md`
+- `./brand/positioning.md`
+- `./brand/audience.md`
+- `./brand/competitors.md`
+- `./brand/creative-kit.md`
+- `./brand/stack.md`
+- `./brand/keyword-plan.md`
+- `./brand/assets.md`
+- `./brand/learnings.md`
+
+---
+
+## Requirements
+
+**Required**
+
+- A skills-capable agent runtime (Claude Code or equivalent)
+
+**Optional**
+
+- `REPLICATE_API_TOKEN` for live `/creative` generation
+- Email, analytics, or scheduling keys if the user wants those skills to detect connected tools
+
+Every skill can still produce portable markdown without those keys.
+
+---
+
+## Validation and packaging
+
+| Script | What it does |
+|--------|----------------|
+| [`_system/scripts/validate_skills.py`](_system/scripts/validate_skills.py) | Checks skill folders, frontmatter, required files, local links, and README catalog coverage |
+| [`_system/scripts/install.sh`](_system/scripts/install.sh) | Copies skills into `~/.claude/skills` (override with `TVM_INSTALL_HOME`) |
+| [`_system/scripts/doctor.sh`](_system/scripts/doctor.sh) | Health-checks an installation |
+| [`_system/scripts/e2e-fresh-install.sh`](_system/scripts/e2e-fresh-install.sh) | Isolated install + doctor + manifest test |
+| [`_system/scripts/package.sh`](_system/scripts/package.sh) | Builds a zip of the library |
+
+CI runs the validator, the fresh-install test, and the packager on every push
+and pull request.
+
+---
+
+## Guardrails for generated marketing
+
+- Do not invent prices, reviews, statistics, or customer claims. Use clearly marked placeholders.
+- Skills draft assets. They do not send email or SMS, post publicly, or change production systems unless a human later chooses to do that outside this library.
+- Draft skills (`audience-research`, `landing-page`, `local-presence`) are in the catalog for review and should be treated as drafts.
 
 ---
 
 ## FAQ
 
-**How do I update my brand voice after it is set?**
-
-Run `/brand-voice` again. It detects the existing profile, shows you a
-summary, and offers targeted update options -- adjust tone, update
-vocabulary, add new samples, or full rebuild.
-
-**How do I connect my email tool (Mailchimp, ConvertKit, etc.)?**
-
-Add your API key to the `.env` file at your project root:
-```
-MAILCHIMP_API_KEY=your-key-here
-```
-Skills detect connected tools automatically on their next run. The
-orchestrator will confirm the connection in your project scan.
+**How do I update brand voice after it is set?**
+Run `/brand-voice` again. It should detect the existing profile and offer a targeted update.
 
 **How do I connect the creative engine?**
+Set `REPLICATE_API_TOKEN` in the environment. Without it, `/creative` returns prompts and briefs.
 
-Add your Replicate API token to `.env`:
-```
-REPLICATE_API_TOKEN=your-token-here
-```
-Then run `/creative` and it will detect the connection. Without Replicate,
-the creative skill generates detailed prompts and briefs you can use with
-any image/video tool.
+**Where do campaign files go?**
+`./campaigns/{campaign-name}/` in the user's project. Assets are also listed in `./brand/assets.md`.
 
-**How do I get help or see my project status?**
-
-Run `/start-here` at any time. It scans your entire project, shows what
-exists, identifies gaps, and recommends the highest-impact next action.
-
-**How do I run a multi-step workflow?**
-
-Tell the orchestrator what you want in plain language:
-- "Build me a lead magnet funnel"
-- "Launch my product"
-- "Create a content system"
-- "Start a newsletter"
-
-It recognizes these as multi-skill workflows and chains the right skills
-together automatically.
-
-**Can I edit the output files manually?**
-
-Yes. Every file the system writes is human-readable markdown. Edit freely.
-Skills check for existing files before overwriting and will show you a
-diff and ask for confirmation before replacing anything.
-
-**How does the system improve over time?**
-
-After major deliverables, skills ask for feedback. Your responses are
-logged to `./brand/learnings.md`. Future skill runs read relevant
-learnings and adjust their output. The more you use it, the better it
-gets at matching your preferences.
-
-**What if I want to start over?**
-
-Run `/start-here` and tell it you want to reset. It will guide you
-through removing the `./brand/` and `./campaigns/` directories. No
-files are deleted without your explicit confirmation.
-
-**Where do campaign assets go?**
-
-Skills write campaign assets to `./campaigns/{campaign-name}/` with
-subdirectories for emails, social content, ads, and other asset types.
-Every asset is also registered in `./brand/assets.md` so the orchestrator
-can track your full inventory.
+**What is still missing?**
+See [`docs/IMPROVEMENTS.md`](docs/IMPROVEMENTS.md). Planned skills include `/competitive-intel`, `/paid-ads`, and `/cro`.
 
 ---
 
 ## Version
 
-v2.0 -- Built February 2026
+v2.0 catalog refresh.
 
-11 marketing skills, 5 creative engine modes, shared brand memory,
-selective context passing, pre-built multi-skill workflows, JSON schema
-contracts for downstream automation, and a visual design system built
-for terminal-native output.
+11 stable skills, 3 draft skills, 5 creative modes, shared brand memory, and
+structure validation in CI.

@@ -1,6 +1,7 @@
 ---
 name: lead-magnet
-version: 7.0
+version: "2.0"
+status: stable
 description: >
   Generate compelling lead magnet concepts AND build the actual lead magnet
   content. Use when someone needs top-of-funnel ideas, wants to grow their

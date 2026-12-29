@@ -15,6 +15,8 @@ description: >
   Dependencies: none (but enhanced by brand context and keyword plan). Reads:
   voice-profile.md, keyword-plan.md, audience.md. Writes: content files,
   assets.md, learnings.md. Chains to: /content-atomizer for social distribution.
+version: "2.0"
+status: stable
 ---
 
 # /seo-content -- Publication-Ready SEO Content

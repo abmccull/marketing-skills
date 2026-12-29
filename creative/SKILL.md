@@ -1,6 +1,15 @@
 ---
 name: creative
-description: AI creative production engine for product photos, videos, social graphics, talking heads, and ad creative. One engine, multiple modes, shared brand kit.
+description: >
+  AI creative production engine for product photos, videos, social graphics,
+  talking heads, and ad creative. One engine, five modes, shared brand kit.
+  Use when generating or briefing visual assets. Triggers on: product photo,
+  product video, social graphic, talking head, ad creative, generate an image,
+  brand shoot, visual campaign. Falls back to prompt-only mode when
+  REPLICATE_API_TOKEN is missing. Reads: voice-profile.md, positioning.md,
+  creative-kit.md, stack.md. Writes: creative-kit.md, assets.md.
+version: "2.0"
+status: stable
 ---
 
 # Creative Engine — Vibe Marketing Skills v2
@@ -209,13 +218,13 @@ Each direction should have a distinct visual strategy — different lighting, co
 ## Creative Direction Exploration
 
 ### Direction 1: [Name]
-![Preview](url)
+![Preview](PREVIEW_URL)
 **Strategy:** [why this approach]
 **Vibe:** [emotional register]
 **Risk level:** Low — category standard
 
 ### Direction 2: [Name]
-![Preview](url)
+![Preview](PREVIEW_URL)
 **Strategy:** [why this approach]
 **Vibe:** [emotional register]
 **Risk level:** Medium — against convention
@@ -423,8 +432,8 @@ Each mode contains the specific playbook for that asset type:
 
 | Mode | File | What It Covers |
 |------|------|----------------|
-| Product Photos | `modes/product-photos.md` | Hero shots, lifestyle, e-commerce flats, detail close-ups |
-| Product Videos | `modes/product-videos.md` | Reveals, orbits, demos, unboxings, before/after |
+| Product Photos | `modes/product-photo.md` | Hero shots, lifestyle, e-commerce flats, detail close-ups |
+| Product Videos | `modes/product-video.md` | Reveals, orbits, demos, unboxings, before/after |
 | Social Graphics | `modes/social-graphics.md` | Platform-specific posts, stories, thumbnails |
 | Talking Head | `modes/talking-head.md` | Presenter videos, UGC-style, testimonials, lip-sync |
 | Ad Creative | `modes/ad-creative.md` | Paid social, display, video ads, A/B variants |

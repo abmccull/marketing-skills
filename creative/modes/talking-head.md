@@ -3,7 +3,7 @@
 Generate talking head videos, presenter content, UGC-style testimonials, and lip-synced videos. This mode handles AI presenter generation, script-to-video pipelines, lip-sync workflows, and platform-optimized delivery for every format where a person speaks to camera.
 
 **Loaded by:** `creative/SKILL.md` when user selects mode 4 (Talking Head).
-**Model selection:** Handled by `references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
+**Model selection:** Handled by `../references/MODEL_REGISTRY.md` — never hardcode model IDs in prompts or workflows.
 **Brand consistency:** Reads from `./brand/creative-kit.md` before every generation.
 **Presenter consistency:** Approved presenters saved to `./brand/creative-kit.md` for reuse across videos.
 **File output:** All deliverables saved to `./campaigns/{campaign}/video/talking-head/`
@@ -45,7 +45,7 @@ Generate talking head videos, presenter content, UGC-style testimonials, and lip
 
 ## Model Selection
 
-**Do NOT hardcode model IDs.** Always refer to `references/MODEL_REGISTRY.md` for the current default video model and its verified API payload.
+**Do NOT hardcode model IDs.** Always refer to `../references/MODEL_REGISTRY.md` for the current default video model and its verified API payload.
 
 As of this writing, the models used in this mode are:
 
@@ -65,7 +65,7 @@ As of this writing, the models used in this mode are:
 
 ### How to Call
 
-1. Open `references/MODEL_REGISTRY.md`
+1. Open `../references/MODEL_REGISTRY.md`
 2. Find the **Video Generation** or **Lip-Sync** section
 3. Copy the verified payload structure for the desired model
 4. Insert your constructed prompt, source image, and parameters
@@ -2204,4 +2204,4 @@ Speed param: voice_speed (0.5-2.0, default 1)
 
 ---
 
-*This mode is part of the Vibe Marketing Skills v2 creative engine. Model configurations are maintained in `references/MODEL_REGISTRY.md`. When model schemas change upstream, MODEL_REGISTRY.md is updated first, then this mode file is updated to match.*
+*This mode is part of the Vibe Marketing Skills v2 creative engine. Model configurations are maintained in `../references/MODEL_REGISTRY.md`. When model schemas change upstream, MODEL_REGISTRY.md is updated first, then this mode file is updated to match.*

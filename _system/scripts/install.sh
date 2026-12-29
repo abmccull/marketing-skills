@@ -103,6 +103,9 @@ SKILLS=(
   "lead-magnet"
   "newsletter"
   "content-atomizer"
+  "audience-research"
+  "landing-page"
+  "local-presence"
 )
 
 if ! $CLAUDE_ONLY; then
@@ -136,8 +139,10 @@ copy_tree() {
   if command -v rsync &>/dev/null; then
     rsync -a --exclude='.DS_Store' --exclude='.git' "$src/" "$dst/"
   else
-    # Fallback: use cp -R and manually clean up .DS_Store
-    cp -R "$src/" "$dst/"
+    # Fallback: copy directory CONTENTS into dst.
+    # `cp -R "$src/" "$dst/"` nests a same-named folder on GNU cp, so use `/.`.
+    mkdir -p "$dst"
+    cp -R "$src"/. "$dst"/
     find "$dst" -name '.DS_Store' -delete 2>/dev/null || true
   fi
 }
@@ -165,7 +170,7 @@ info "Installing scripts..."
 copy_tree "$SKILLS_ROOT/_system/scripts" "$SYSTEM_DIR/scripts"
 # Preserve execute permissions
 chmod +x "$SYSTEM_DIR/scripts/"*.sh 2>/dev/null || true
-success "_system/scripts/ ($(ls "$SKILLS_ROOT/_system/scripts/"*.sh 2>/dev/null | wc -l | tr -d ' ') files)"
+success "_system/scripts/ ($(find "$SKILLS_ROOT/_system/scripts" -maxdepth 1 -type f | wc -l | tr -d ' ') files)"
 
 # --- Individual skills ---
 INSTALLED_COUNT=0
